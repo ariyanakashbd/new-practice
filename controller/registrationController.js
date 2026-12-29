@@ -28,8 +28,6 @@ const registrationConterller = async (req,res) =>{
         });
     };
 
-    if(password >= 6){}
-
     if(!emailRegex.test(email)){
         return res.status(400).json({
             success : false,
