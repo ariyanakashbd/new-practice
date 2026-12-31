@@ -51,7 +51,8 @@ const forgotPasswoed = async (req,res) =>{
 
 res.status(200).json({
     sucess : true,
-    message : "Please Check Your Email "
+    message : "Please Check Your Email ",
+    token
 });
 
 
