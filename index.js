@@ -9,7 +9,25 @@ const forgotPasswoed = require('./controller/foorgetPasswordConteroller');
 const resetPassword = require('./controller/resetPasswordConteroller');
 const resentOtp = require('./controller/resentOtp');
 const categoryConterller = require('./controller/categoryController');
+const todoCreateConteroller = require('./controller/todoConteroller');
+const multer  = require('multer');
+const security = require('./middleware/security');
+
 app.use(express.json());
+app.use('/uploads', express.static('uploads'));
+
+
+const storage = multer.diskStorage({
+  destination: function (req, file, cb) {
+    cb(null, './uploads')
+  },
+  filename: function (req, file, cb) {
+
+      cb(null, Date.now() + '-' + file.originalname)
+  }
+});
+
+const upload = multer({ storage: storage })
 
 app.post("/registration",registrationConterller);
 app.post("/login",loginConteroller);
@@ -17,7 +35,8 @@ app.post("/user-verify",otpVerifycation);
 app.post('/forgot/password/:email',forgotPasswoed);
 app.post('/reset-password/:token',resetPassword);
 app.post('/resent/otp',resentOtp);
-app.post('/category/create',categoryConterller);
+app.post('/category/create',security,categoryConterller);
+app.post('/todo/create',security,upload.single('image'), todoCreateConteroller);
 
 
 
