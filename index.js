@@ -7,6 +7,7 @@ const loginConteroller = require('./controller/loginController');
 const otpVerifycation = require('./controller/otpVerifycation');
 const forgotPasswoed = require('./controller/foorgetPasswordConteroller');
 const resetPassword = require('./controller/resetPasswordConteroller');
+const resentOtp = require('./controller/resentOtp');
 app.use(express.json());
 
 app.post("/registration",registrationConterller);
@@ -14,6 +15,7 @@ app.post("/login",loginConteroller);
 app.post("/user-verify",otpVerifycation);
 app.post('/forgot/password/:email',forgotPasswoed);
 app.post('/reset-password/:token',resetPassword);
+app.post('/resent/otp',resentOtp);
 
 
 const port = process.env.PORT || 5000;
