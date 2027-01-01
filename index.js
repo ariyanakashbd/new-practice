@@ -12,6 +12,7 @@ const categoryConterller = require('./controller/categoryController');
 const todoCreateConteroller = require('./controller/todoConteroller');
 const multer  = require('multer');
 const security = require('./middleware/security');
+const getTodo = require('./controller/allTodoGet');
 
 app.use(express.json());
 app.use('/uploads', express.static('uploads'));
@@ -37,6 +38,7 @@ app.post('/reset-password/:token',resetPassword);
 app.post('/resent/otp',resentOtp);
 app.post('/category/create',security,categoryConterller);
 app.post('/todo/create',security,upload.single('image'), todoCreateConteroller);
+app.get('/get/todo',security, getTodo);
 
 
 
