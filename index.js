@@ -15,6 +15,7 @@ const security = require('./middleware/security');
 const getTodo = require('./controller/allTodoGet');
 const deleteTodo = require('./controller/deleteConteroller');
 const todoUpdate = require('./controller/todoUpdateConteroller');
+const priorityConteroller = require('./controller/allPriorityConteroller');
 
 app.use(express.json());
 app.use('/uploads', express.static('uploads'));
@@ -43,6 +44,7 @@ app.post('/todo/create',security,upload.single('image'), todoCreateConteroller);
 app.get('/get/todo',security, getTodo);
 app.delete('/delete/todo/:id',security,deleteTodo);
 app.post('/todo/update/:id',security,todoUpdate);
+app.get('/all/todo/:priority',security,priorityConteroller);
 
 
 
