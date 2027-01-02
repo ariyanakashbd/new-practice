@@ -48,7 +48,7 @@ app.delete('/delete/todo/:id',security,deleteTodo);
 app.post('/todo/update/:id',security,todoUpdate);
 app.get('/all/todo/:priority',security,priorityConteroller);
 app.post('/search',security,searchController);
-app.post('/bulk/upload',upload.single('file'),bulkUpload);
+app.post('/bulk/upload/:owner',upload.single('file'),bulkUpload);
 
 
 
